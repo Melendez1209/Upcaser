@@ -1,0 +1,4 @@
+<!-- Optional Markdown integration. The extension point list is empty on purpose: the
+     Markdown PSI classes are referenced directly by Upcaser's code-block detector. -->
+<idea-plugin>
+</idea-plugin>

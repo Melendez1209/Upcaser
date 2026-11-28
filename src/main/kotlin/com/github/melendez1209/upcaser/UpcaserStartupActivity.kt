@@ -13,8 +13,9 @@ import com.intellij.openapi.startup.ProjectActivity
 class UpcaserStartupActivity : ProjectActivity {
 
     override suspend fun execute(project: Project) {
-        ApplicationManager.getApplication().invokeLater(Runnable {
+        ApplicationManager.getApplication().invokeLater {
             TextBoxCapitalizer.getInstance().install()
-        })
+            MarkdownCodeBlockStateTracker.getInstance().install()
+        }
     }
 }

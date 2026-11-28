@@ -17,6 +17,8 @@ Features:
 - Automatic capitalisation after periods (.), exclamation marks (!), question marks (?), ellipsis (...), and Markdown
   headers (#)
 - Works with any text file format, with special support for Markdown
+- Optionally switches itself off while the caret is inside a Markdown code block and restores the previous state when
+  the caret leaves
 - Works in the multi-line text boxes of the IDE, such as the commit message field, the AI chat input or the description
   fields of the VCS integrations
 - Applies the Upcaser capitalisation rules to the selected text, either with the `Ctrl+Alt+U` shortcut or from the

@@ -1,10 +1,24 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to this project will be documented in this file. The format is based
+on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres
+to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [2.2.0] - 2026-11-28
+
+### Added
+
+- New setting to automatically disable Upcaser while the caret is inside a Markdown code block. The status bar reflects
+  the automatic closure and the previous state is restored when the caret leaves the code block, but only when the
+  plugin had been closed by this feature. The setting is greyed out when the Markdown plugin is not installed or
+  enabled
+
+### Fixed
+
+- Markdown code block detection now covers blank lines, empty blocks and blocks that are being typed, and no longer
+  re-enables the plugin from a half-updated document during a write action
 
 ## [2.1.0] - 2026-11-28
 
@@ -59,7 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Status bar widget toggles immediately on first click and detects a double-click within 500 ms to open settings instead
+- Status bar widget toggles immediately on first click and detects a double click within 500 ms to open settings instead
 
 ### Fixed
 
@@ -127,7 +141,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Configurable through IntelliJ IDEA settings
 - Supports multiple languages and character sets
 
-[Unreleased]: https://github.com/Melendez1209/Upcaser/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/Melendez1209/Upcaser/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/Melendez1209/Upcaser/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Melendez1209/Upcaser/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/Melendez1209/Upcaser/compare/v1.2.3...v2.0.0
 [1.2.3]: https://github.com/Melendez1209/Upcaser/compare/v1.2.2...v1.2.3

@@ -16,6 +16,13 @@ class AutoCapitalizeHandler : TypedHandlerDelegate() {
     override fun charTyped(c: Char, project: Project, editor: Editor, file: PsiFile): Result {
         // Check if plugin is enabled
         val settings = UpcaserSettings.getInstance()
+
+        // Make sure an automatic closure is applied even when the caret was already
+        // inside a code block before this handler ran.
+        if (settings.isAutoDisableInMarkdownCodeBlocksEnabled) {
+            MarkdownCodeBlockStateTracker.getInstance().requestSync(project, editor)
+        }
+
         if (!settings.isEnabled) {
             return Result.CONTINUE
         }

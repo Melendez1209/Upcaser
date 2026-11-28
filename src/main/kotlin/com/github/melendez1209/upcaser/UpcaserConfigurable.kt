@@ -27,10 +27,11 @@ class UpcaserConfigurable : Configurable {
 
     override fun createComponent(): JComponent {
         lateinit var enabledCheckBox: JBCheckBox
+        val markdownPluginAvailable = MarkdownCodeBlockDetector.isMarkdownPluginAvailable()
         panel = panel {
             row {
                 enabledCheckBox = checkBox(MyBundle.message("Settings.Enabled"))
-                    .bindSelected(settings::isEnabled, settings::setEnabled)
+                    .bindSelected(settings::isUserEnabled, settings::setEnabled)
                     .component
             }
 
@@ -59,6 +60,21 @@ class UpcaserConfigurable : Configurable {
                     checkBox(MyBundle.message("Settings.MarkdownList"))
                         .bindSelected(settings::isMarkdownListEnabled, settings::setMarkdownListEnabled)
                         .comment(MyBundle.message("Settings.MarkdownList.Description"))
+                }
+            }.enabledIf(enabledCheckBox.selected)
+
+            group(MyBundle.message("Settings.MarkdownCodeBlocks")) {
+                row {
+                    checkBox(MyBundle.message("Settings.AutoDisableInMarkdownCodeBlocks"))
+                        .enabled(markdownPluginAvailable)
+                        .bindSelected(
+                            settings::isAutoDisableInMarkdownCodeBlocksEnabled,
+                            settings::setAutoDisableInMarkdownCodeBlocks
+                        )
+                        .comment(
+                            if (markdownPluginAvailable) null
+                            else MyBundle.message("Settings.MarkdownPluginRequired")
+                        )
                 }
             }.enabledIf(enabledCheckBox.selected)
 
@@ -144,7 +160,14 @@ class UpcaserConfigurable : Configurable {
     override fun apply() {
         val showInStatusBarBefore = settings.isShowInStatusBarEnabled
         val undoSuppressionBefore = settings.isUndoSuppressionEnabled
+        val autoDisableInMarkdownCodeBlocksBefore =
+            settings.isAutoDisableInMarkdownCodeBlocksEnabled
         panel?.apply()
+        if (settings.isAutoDisableInMarkdownCodeBlocksEnabled !=
+            autoDisableInMarkdownCodeBlocksBefore
+        ) {
+            MarkdownCodeBlockStateTracker.getInstance().syncAllOpenEditors()
+        }
         if (settings.isUndoSuppressionEnabled != undoSuppressionBefore) {
             UndoCapitalizationTracker.getInstance().reset()
         }

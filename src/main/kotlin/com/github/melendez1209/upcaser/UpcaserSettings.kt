@@ -22,6 +22,7 @@ class UpcaserSettings : PersistentStateComponent<UpcaserSettings.State> {
         var enabledForEllipsis: Boolean = true,
         var enabledForMarkdownHeader: Boolean = true,
         var enabledForMarkdownList: Boolean = true,
+        var autoDisableInMarkdownCodeBlocks: Boolean = true,
         var enabledInTextBoxes: Boolean = true,
         var suppressAfterUndo: Boolean = true,
         var autoAddSpace: Boolean = true,
@@ -31,6 +32,14 @@ class UpcaserSettings : PersistentStateComponent<UpcaserSettings.State> {
     )
 
     private var state = State()
+
+    /**
+     * True while the caret is inside a Markdown code block and this plugin has been closed
+     * automatically. The flag is intentionally not part of [State], so the automatic closure
+     * never overwrites the user's persistent preference.
+     */
+    @Volatile
+    private var autoDisabledInMarkdownCodeBlock = false
 
     override fun getState(): State = state
 
@@ -45,7 +54,19 @@ class UpcaserSettings : PersistentStateComponent<UpcaserSettings.State> {
     }
 
     // Getters for easy access
-    val isEnabled: Boolean get() = state.enabled
+
+    /** The persistent user preference, without the automatic Markdown code block closure. */
+    val isUserEnabled: Boolean get() = state.enabled
+
+    /** The effective state, taking the automatic Markdown code block closure into account. */
+    val isEnabled: Boolean get() = state.enabled && !autoDisabledInMarkdownCodeBlock
+
+    val isAutoDisableInMarkdownCodeBlocksEnabled: Boolean
+        get() = state.autoDisableInMarkdownCodeBlocks
+
+    val isAutoDisabledInMarkdownCodeBlock: Boolean
+        get() = autoDisabledInMarkdownCodeBlock
+
     val isPeriodEnabled: Boolean get() = state.enabledForPeriod
     val isExclamationEnabled: Boolean get() = state.enabledForExclamation
     val isQuestionEnabled: Boolean get() = state.enabledForQuestion
@@ -60,8 +81,22 @@ class UpcaserSettings : PersistentStateComponent<UpcaserSettings.State> {
     val upcaseSelectionShortcut: String get() = state.upcaseSelectionShortcut
 
     // Setters for configuration
+
+    /**
+     * Changes the persistent user preference. A manual change always cancels a pending
+     * automatic restoration, so the plugin never overrides what the user decided.
+     */
     fun setEnabled(enabled: Boolean) {
         state.enabled = enabled
+        autoDisabledInMarkdownCodeBlock = false
+    }
+
+    fun setAutoDisableInMarkdownCodeBlocks(enabled: Boolean) {
+        state.autoDisableInMarkdownCodeBlocks = enabled
+    }
+
+    fun setAutoDisabledInMarkdownCodeBlock(disabled: Boolean) {
+        autoDisabledInMarkdownCodeBlock = disabled
     }
 
     fun setPeriodEnabled(enabled: Boolean) {

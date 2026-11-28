@@ -217,8 +217,8 @@ class AutoCapitalizeHandlerTest : BasePlatformTestCase() {
     fun testDoesNotSuppressWhenSettingIsDisabled() {
         UpcaserSettings.getInstance().setUndoSuppressionEnabled(false)
 
-        myFixture.editor.caretModel.moveToOffset(file.textLength)
         val file = myFixture.configureByText(PlainTextFileType.INSTANCE, "End.")
+        myFixture.editor.caretModel.moveToOffset(file.textLength)
         myFixture.type(" hello")
 
         undo()
